@@ -3,180 +3,192 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Learn</title>
+<title>Study sets</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root {
-  --bg: #f6f7fb; --surface: #ffffff; --surface-2: #eef0f7; --text: #1f2333; --muted: #5d637a;
-  --border: #d9dce8; --accent: #4255ff; --accent-hover: #3446e6; --accent-ink: #ffffff; --accent-soft: #e6e9ff;
-  --good: #128a4a; --good-soft: #e1f5ea; --bad: #d23b30; --bad-soft: #fde7e5; --warn: #a86a00; --warn-soft: #fff2d3;
-  --shadow: 0 2px 12px rgba(20, 24, 60, .08); --radius: 14px;
-  color-scheme: light;
+  --bg: #050505; --dot: #1f1f1f; --surface: #0d0d0d; --surface-2: #161616; --surface-3: #1f1f1f;
+  --text: #f4f4f0; --muted: #8e8e8a; --border: #262626; --border-strong: #3d3d3d;
+  --accent: #c6ff2e; --accent-hover: #d9ff70; --accent-ink: #050505; --accent-soft: rgba(198, 255, 46, .09);
+  --good: #2bff8f; --good-soft: rgba(43, 255, 143, .09); --bad: #ff4d5e; --bad-soft: rgba(255, 77, 94, .1);
+  --warn: #ffb320; --warn-soft: rgba(255, 179, 32, .1); --info: #4fd2ff;
+  --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --sans: "Space Grotesk", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  color-scheme: dark;
 }
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --bg: #0f1222; --surface: #1a1e33; --surface-2: #242942; --text: #eceef7; --muted: #a2a8c3;
-    --border: #2f3554; --accent: #7a88ff; --accent-hover: #919dff; --accent-ink: #0f1222; --accent-soft: #272d55;
-    --good: #4fd08b; --good-soft: #163a29; --bad: #ff7b70; --bad-soft: #43201e; --warn: #f2bb4a; --warn-soft: #3d3016;
-    --shadow: 0 2px 12px rgba(0, 0, 0, .35); color-scheme: dark;
-  }
-}
-:root[data-theme="dark"] {
-  --bg: #0f1222; --surface: #1a1e33; --surface-2: #242942; --text: #eceef7; --muted: #a2a8c3;
-  --border: #2f3554; --accent: #7a88ff; --accent-hover: #919dff; --accent-ink: #0f1222; --accent-soft: #272d55;
-  --good: #4fd08b; --good-soft: #163a29; --bad: #ff7b70; --bad-soft: #43201e; --warn: #f2bb4a; --warn-soft: #3d3016;
-  --shadow: 0 2px 12px rgba(0, 0, 0, .35); color-scheme: dark;
-}
-* { box-sizing: border-box; }
+* { box-sizing: border-box; border-radius: 0 !important; }
 html, body { margin: 0; }
 body {
-  background: var(--bg); color: var(--text);
-  font: 16px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  -webkit-font-smoothing: antialiased;
+  background-color: var(--bg); color: var(--text);
+  background-image: radial-gradient(var(--dot) 1px, transparent 1.3px);
+  background-size: 20px 20px; background-attachment: fixed;
+  font: 16px/1.55 var(--sans); -webkit-font-smoothing: antialiased;
 }
+::selection { background: var(--accent); color: var(--accent-ink); }
 a { color: var(--accent); text-decoration: none; }
 button, input, textarea, select { font: inherit; color: inherit; }
-.wrap { max-width: 860px; margin: 0 auto; padding: 0 16px 96px; }
-header.top {
-  position: sticky; top: 0; z-index: 10; background: var(--bg);
-  border-bottom: 1px solid var(--border);
-}
-header.top .wrap { display: flex; align-items: center; gap: 12px; height: 56px; padding-bottom: 0; }
-.brand { font-weight: 800; font-size: 18px; color: var(--text); display: flex; align-items: center; gap: 8px; }
-.brand .logo { width: 28px; height: 28px; border-radius: 8px; background: var(--accent); color: var(--accent-ink); display: grid; place-items: center; font-size: 15px; }
+.wrap { max-width: 880px; margin: 0 auto; padding: 0 16px 104px; }
+header.top { position: sticky; top: 0; z-index: 10; background: rgba(5, 5, 5, .88); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); border-bottom: 1px solid var(--border); }
+header.top .wrap { display: flex; align-items: center; gap: 12px; height: 52px; padding-bottom: 0; }
+.navhome { font: 600 12px/1 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--text); display: inline-flex; align-items: center; gap: 10px; padding: 8px 0; }
+.navhome::before { content: ""; width: 10px; height: 10px; background: var(--accent); display: inline-block; }
+.navhome:hover { color: var(--accent); }
 .spacer { flex: 1; }
-h1 { font-size: 28px; line-height: 1.2; margin: 24px 0 8px; }
-h2 { font-size: 20px; margin: 28px 0 12px; }
+h1 { font-size: 34px; line-height: 1.1; letter-spacing: -.025em; margin: 28px 0 8px; font-weight: 700; }
+h2 { font-size: 20px; letter-spacing: -.01em; margin: 30px 0 12px; font-weight: 700; }
 .muted { color: var(--muted); }
 .small { font-size: 14px; }
 .row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.label, .qlabel, .qsub, label.field > span, .opt-group > .gl, .compare .cap, .editrow .lbl, .flashcard .corner {
+  font-family: var(--mono); text-transform: uppercase; letter-spacing: .12em; font-size: 11px; font-weight: 600; color: var(--muted);
+}
 
 .btn {
-  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
-  border: 1px solid var(--border); background: var(--surface); color: var(--text);
-  padding: 9px 16px; border-radius: 10px; cursor: pointer; font-weight: 600; font-size: 15px; white-space: nowrap;
-  transition: background .15s, border-color .15s, transform .05s;
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px; white-space: nowrap;
+  border: 1px solid var(--border-strong); background: var(--surface); color: var(--text);
+  padding: 9px 16px; cursor: pointer; font: 600 12px/1.2 var(--mono); letter-spacing: .08em; text-transform: uppercase;
+  transition: background .12s, border-color .12s, transform .08s, box-shadow .08s;
 }
-.btn:hover { background: var(--surface-2); }
-.btn:active { transform: translateY(1px); }
+.btn:hover { border-color: var(--text); transform: translate(-2px, -2px); box-shadow: 2px 2px 0 var(--text); }
+.btn:active { transform: none; box-shadow: none; }
 .btn.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
-.btn.primary:hover { background: var(--accent-hover); }
-.btn.danger { color: var(--bad); }
+.btn.primary:hover { background: var(--accent-hover); border-color: var(--accent-hover); box-shadow: 3px 3px 0 var(--text); }
+.btn.danger { color: var(--bad); border-color: rgba(255, 77, 94, .45); }
+.btn.danger:hover { border-color: var(--bad); box-shadow: 2px 2px 0 var(--bad); }
 .btn.ghost { border-color: transparent; background: transparent; }
-.btn.ghost:hover { background: var(--surface-2); }
-.btn.big { padding: 13px 22px; font-size: 16px; }
-.btn:disabled { opacity: .5; cursor: not-allowed; }
-.linkbtn { background: none; border: 0; color: var(--accent); cursor: pointer; font-weight: 600; padding: 4px 0; }
-.iconbtn { background: none; border: 0; cursor: pointer; color: var(--muted); font-size: 18px; padding: 6px; border-radius: 8px; line-height: 1; }
-.iconbtn:hover { background: var(--surface-2); color: var(--text); }
-.iconbtn.on { color: #e6a700; }
+.btn.ghost:hover { border-color: var(--border-strong); box-shadow: none; transform: none; }
+.btn.big { padding: 14px 22px; font-size: 13px; }
+.btn:disabled { opacity: .4; cursor: not-allowed; transform: none; box-shadow: none; }
+.linkbtn { background: none; border: 0; color: var(--accent); cursor: pointer; font: 600 12px var(--mono); letter-spacing: .06em; text-transform: uppercase; padding: 4px 0; }
+.linkbtn:hover { text-decoration: underline; text-underline-offset: 3px; }
+.iconbtn { background: none; border: 1px solid transparent; cursor: pointer; color: var(--muted); font-size: 15px; padding: 5px 8px; line-height: 1; }
+.iconbtn:hover { border-color: var(--border-strong); color: var(--text); }
+.iconbtn.on { color: var(--warn); }
 
-.panel { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow); }
-.pad { padding: 20px; }
+.panel { background: var(--surface); border: 1px solid var(--border); }
+.pad { padding: 22px; }
 
 /* Library */
-.sets { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 14px; }
-.setcard { display: block; padding: 18px; color: var(--text); transition: border-color .15s, transform .1s; }
-.setcard:hover { border-color: var(--accent); transform: translateY(-1px); }
-.setcard .t { font-weight: 700; font-size: 17px; margin-bottom: 4px; overflow-wrap: anywhere; }
-.chip { display: inline-block; white-space: nowrap; flex: none; padding: 2px 10px; border-radius: 999px; font-size: 13px; font-weight: 600; background: var(--surface-2); color: var(--muted); }
-.chip.new { background: var(--surface-2); color: var(--muted); }
-.chip.learning { background: var(--warn-soft); color: var(--warn); }
-.chip.mastered { background: var(--good-soft); color: var(--good); }
-.empty { text-align: center; padding: 48px 20px; }
+.sets { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 14px; }
+.setcard { display: block; padding: 18px; color: var(--text); position: relative; transition: border-color .12s, transform .08s, box-shadow .08s; }
+.setcard::before { content: ""; position: absolute; left: -1px; top: -1px; width: 6px; height: 6px; background: var(--accent); }
+.setcard:hover { border-color: var(--accent); transform: translate(-3px, -3px); box-shadow: 3px 3px 0 var(--accent); }
+.setcard .t { font-weight: 700; font-size: 18px; letter-spacing: -.01em; margin-bottom: 4px; overflow-wrap: anywhere; }
+.chip { display: inline-block; white-space: nowrap; flex: none; padding: 3px 8px; font: 600 10.5px/1.4 var(--mono); letter-spacing: .1em; text-transform: uppercase; border: 1px solid var(--border-strong); color: var(--muted); background: transparent; }
+.chip.learning { color: var(--warn); border-color: rgba(255, 179, 32, .5); background: var(--warn-soft); }
+.chip.mastered { color: var(--good); border-color: rgba(43, 255, 143, .45); background: var(--good-soft); }
+.empty { text-align: center; padding: 52px 20px; }
+.big-mark { font: 700 44px/1 var(--mono); color: var(--accent); }
+.kicker { font: 600 11px/1 var(--mono); letter-spacing: .16em; text-transform: uppercase; color: var(--accent); margin-top: 28px; }
+.kicker + h1 { margin-top: 10px; }
 
 /* Forms */
 label.field { display: block; margin-bottom: 14px; }
-label.field > span { display: block; font-size: 13px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; margin-bottom: 6px; }
+label.field > span { display: block; margin-bottom: 8px; }
 input[type=text], textarea, select {
-  width: 100%; background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px;
-  outline: none; transition: border-color .15s, box-shadow .15s;
+  width: 100%; background: #080808; border: 1px solid var(--border-strong); padding: 10px 12px;
+  outline: none; transition: border-color .12s, box-shadow .12s;
 }
-input[type=text]:focus, textarea:focus, select:focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+input[type=text]:focus, textarea:focus, select:focus { border-color: var(--accent); box-shadow: 3px 3px 0 var(--accent-soft); }
+input::placeholder, textarea::placeholder { color: #575754; }
 textarea { resize: vertical; }
-.title-input { font-size: 20px; font-weight: 700; }
+input[type=checkbox], input[type=radio] { accent-color: var(--accent); width: 16px; height: 16px; }
+.title-input { font-size: 22px; font-weight: 700; }
 .radios { display: flex; flex-wrap: wrap; gap: 6px 16px; align-items: center; }
-.radios label { display: inline-flex; align-items: center; gap: 6px; cursor: pointer; }
+.radios label { display: inline-flex; align-items: center; gap: 6px; cursor: pointer; font-size: 15px; }
 .radios input[type=text] { width: 90px; padding: 6px 8px; }
-.import-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
-.preview { max-height: 340px; overflow: auto; border: 1px solid var(--border); border-radius: 10px; }
+.import-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+.dropzone { border: 1px dashed var(--border-strong); padding: 16px; display: flex; align-items: center; gap: 14px; margin-bottom: 14px; cursor: pointer; background: repeating-linear-gradient(135deg, transparent 0 8px, rgba(255,255,255,.015) 8px 16px); transition: border-color .12s, background-color .12s; }
+.dropzone:hover, .dropzone.over { border-color: var(--accent); background-color: var(--accent-soft); }
+.dropzone .dz-ic { width: 40px; height: 40px; flex: none; border: 1px solid var(--accent); color: var(--accent); display: grid; place-items: center; font: 700 18px var(--mono); }
+.dropzone b { display: block; }
+.status { margin: 0 0 14px; padding: 10px 12px; border: 1px solid var(--border-strong); background: var(--surface-2); font-size: 14px; }
+.status.err { border-color: var(--bad); color: var(--bad); background: var(--bad-soft); }
+.status.ok { border-color: rgba(43, 255, 143, .45); background: var(--good-soft); }
+.status .bar { height: 3px; background: var(--surface-3); margin-top: 8px; overflow: hidden; }
+.status .bar > div { height: 100%; background: var(--accent); transition: width .2s; }
+.preview { max-height: 360px; overflow: auto; border: 1px solid var(--border); }
 .preview table { width: 100%; border-collapse: collapse; font-size: 14px; }
 .preview td { padding: 8px 10px; border-bottom: 1px solid var(--border); vertical-align: top; white-space: pre-wrap; overflow-wrap: anywhere; }
-.preview td.n { color: var(--muted); width: 32px; }
+.preview td.n { color: var(--muted); width: 36px; font-family: var(--mono); font-size: 12px; }
 .preview tr.warn td { background: var(--warn-soft); }
-.editrow { display: grid; grid-template-columns: 28px 1fr 1fr auto; gap: 10px; align-items: start; padding: 12px; border-bottom: 1px solid var(--border); }
+.editrow { display: grid; grid-template-columns: 32px 1fr 1fr auto; gap: 10px; align-items: start; padding: 12px; border-bottom: 1px solid var(--border); }
 .editrow:last-child { border-bottom: 0; }
-.editrow .num { color: var(--muted); font-weight: 700; padding-top: 10px; text-align: right; }
+.editrow .num { color: var(--muted); font: 600 12px var(--mono); padding-top: 13px; text-align: right; }
 .editrow textarea { min-height: 44px; }
-.editrow .lbl { font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; margin-top: 4px; }
+.editrow .lbl { margin-top: 6px; }
 
 /* Set page */
-.modes { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 12px; margin: 18px 0; }
-.mode { padding: 16px; text-align: left; cursor: pointer; display: flex; gap: 12px; align-items: center; font-weight: 700; color: var(--text); }
-.mode:hover { border-color: var(--accent); }
-.mode .ic { width: 38px; height: 38px; border-radius: 10px; background: var(--accent-soft); color: var(--accent); display: grid; place-items: center; font-size: 18px; flex: none; }
-.terms { display: flex; flex-direction: column; gap: 10px; }
+.modes { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 12px; margin: 22px 0; }
+.mode { padding: 16px; text-align: left; cursor: pointer; display: flex; gap: 14px; align-items: center; font-weight: 700; font-size: 17px; color: var(--text); transition: border-color .12s, transform .08s, box-shadow .08s; }
+.mode:hover { border-color: var(--accent); transform: translate(-3px, -3px); box-shadow: 3px 3px 0 var(--accent); }
+.mode .ic { width: 40px; height: 40px; background: var(--accent); color: var(--accent-ink); display: grid; place-items: center; font: 700 14px var(--mono); flex: none; }
+.terms { display: flex; flex-direction: column; gap: 8px; }
 .termrow { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr) auto; gap: 16px; padding: 14px 16px; align-items: start; }
-.termrow .term { font-weight: 600; overflow-wrap: anywhere; white-space: pre-wrap; }
-.termrow .def { overflow-wrap: anywhere; white-space: pre-wrap; border-left: 1px solid var(--border); padding-left: 16px; }
+.termrow .term { font-weight: 700; overflow-wrap: anywhere; white-space: pre-wrap; }
+.termrow .def { overflow-wrap: anywhere; white-space: pre-wrap; border-left: 1px solid var(--border); padding-left: 16px; color: #d4d4cf; }
 .termrow .acts { display: flex; align-items: center; gap: 4px; }
 
 /* Progress */
-.pbar { display: flex; height: 10px; border-radius: 999px; overflow: hidden; background: var(--surface-2); }
+.pbar { position: relative; display: flex; height: 10px; overflow: hidden; background: var(--surface-3); }
+.pbar::after { content: ""; position: absolute; inset: 0; background: repeating-linear-gradient(90deg, transparent 0 9px, var(--surface) 9px 11px); pointer-events: none; }
 .pbar > div { transition: width .35s ease; }
 .pbar .m { background: var(--good); }
 .pbar .l { background: var(--warn); }
-.legend { display: flex; gap: 16px; flex-wrap: wrap; font-size: 14px; color: var(--muted); margin-top: 8px; }
+.legend { display: flex; gap: 18px; flex-wrap: wrap; font: 12px var(--mono); letter-spacing: .04em; text-transform: uppercase; color: var(--muted); margin-top: 10px; }
 .legend b { color: var(--text); }
-.dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 6px; vertical-align: 0; }
+.dot { display: inline-block; width: 9px; height: 9px; margin-right: 7px; vertical-align: 0; }
 
 /* Learn */
-.learn-top { display: flex; align-items: center; gap: 10px; margin: 18px 0 12px; }
-.learn-top .ttl { font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.roundbar { height: 4px; background: var(--surface-2); border-radius: 999px; overflow: hidden; margin: 14px 0 18px; }
-.roundbar > div { height: 100%; background: var(--accent); transition: width .3s ease; }
-.qcard { padding: 26px; }
-.qhead { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; }
-.qlabel { font-size: 13px; font-weight: 700; color: var(--muted); }
-.qprompt { font-size: 22px; line-height: 1.4; white-space: pre-wrap; overflow-wrap: anywhere; min-height: 60px; }
-.qsub { font-size: 14px; font-weight: 700; color: var(--muted); margin: 26px 0 12px; }
-.options { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.learn-top { display: flex; align-items: center; gap: 10px; margin: 20px 0 12px; }
+.learn-top .ttl { font: 600 12px var(--mono); letter-spacing: .1em; text-transform: uppercase; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.learn-top .ttl b { color: var(--accent); }
+.roundbar { height: 3px; background: var(--surface-3); overflow: hidden; margin: 14px 0 18px; }
+.roundbar > div { height: 100%; background: var(--accent); transition: width .3s ease; box-shadow: 0 0 12px var(--accent); }
+.qcard { padding: 28px; position: relative; }
+.qcard::before { content: ""; position: absolute; left: -1px; top: -1px; width: 8px; height: 8px; background: var(--accent); }
+.qhead { display: flex; align-items: center; gap: 8px; margin-bottom: 12px; }
+.qprompt { font-size: 24px; line-height: 1.4; letter-spacing: -.01em; white-space: pre-wrap; overflow-wrap: anywhere; min-height: 60px; }
+.qsub { margin: 28px 0 12px; }
+.options { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 .opt {
-  text-align: left; padding: 14px 16px; border-radius: 12px; border: 2px solid var(--border); background: var(--surface);
+  text-align: left; padding: 14px 16px; border: 1px solid var(--border-strong); background: var(--surface-2);
   cursor: pointer; display: flex; gap: 12px; align-items: flex-start; white-space: pre-wrap; overflow-wrap: anywhere; font-size: 16px;
-  transition: border-color .15s, background .15s;
+  transition: border-color .12s, background .12s, transform .08s, box-shadow .08s;
 }
-.opt:hover:not(:disabled) { border-color: var(--accent); }
+.opt:hover:not(:disabled) { border-color: var(--accent); transform: translate(-2px, -2px); box-shadow: 2px 2px 0 var(--accent); }
 .opt:disabled { cursor: default; }
-.opt .k { flex: none; width: 24px; height: 24px; border-radius: 50%; background: var(--surface-2); color: var(--muted); font-size: 13px; font-weight: 700; display: grid; place-items: center; }
+.opt .k { flex: none; width: 24px; height: 24px; border: 1px solid var(--border-strong); color: var(--muted); font: 600 12px var(--mono); display: grid; place-items: center; }
 .opt.correct { border-color: var(--good); background: var(--good-soft); }
+.opt.correct .k { border-color: var(--good); color: var(--good); }
 .opt.wrong { border-color: var(--bad); background: var(--bad-soft); }
-.opt.dim { opacity: .55; }
-.shown { font-size: 18px; padding: 14px 16px; border-radius: 12px; background: var(--surface-2); white-space: pre-wrap; overflow-wrap: anywhere; }
+.opt.wrong .k { border-color: var(--bad); color: var(--bad); }
+.opt.dim { opacity: .4; }
+.shown { font-size: 18px; padding: 14px 16px; background: var(--surface-2); border-left: 3px solid var(--info); white-space: pre-wrap; overflow-wrap: anywhere; }
 .qfoot { display: flex; justify-content: flex-end; margin-top: 16px; }
 .writebox { display: flex; gap: 10px; }
 .writebox input { font-size: 18px; padding: 12px 14px; }
 .writebox input.correct { border-color: var(--good); background: var(--good-soft); }
 .writebox input.wrong { border-color: var(--bad); background: var(--bad-soft); }
-.feedback { margin-top: 18px; padding: 14px 16px; border-radius: 12px; font-weight: 600; }
-.feedback.good { background: var(--good-soft); color: var(--good); }
-.feedback.bad { background: var(--bad-soft); color: var(--bad); }
+.feedback { margin-top: 18px; padding: 12px 16px; font-weight: 600; border-left: 3px solid; }
+.feedback.good { background: var(--good-soft); color: var(--good); border-color: var(--good); }
+.feedback.bad { background: var(--bad-soft); color: var(--bad); border-color: var(--bad); }
 .compare { display: grid; gap: 10px; margin-top: 14px; }
-.compare .box { border: 2px solid var(--border); border-radius: 12px; padding: 12px 14px; white-space: pre-wrap; overflow-wrap: anywhere; }
+.compare .box { border: 1px solid var(--border-strong); border-left-width: 3px; padding: 12px 14px; white-space: pre-wrap; overflow-wrap: anywhere; background: var(--surface-2); }
 .compare .box.y { border-color: var(--bad); }
 .compare .box.c { border-color: var(--good); }
-.compare .cap { font-size: 13px; font-weight: 700; color: var(--muted); margin-bottom: 4px; }
-.flashface { margin-top: 20px; border-top: 1px dashed var(--border); padding-top: 18px; font-size: 20px; white-space: pre-wrap; overflow-wrap: anywhere; }
-.continuebar {
-  position: fixed; left: 0; right: 0; bottom: 0; background: var(--surface); border-top: 1px solid var(--border);
-  box-shadow: 0 -4px 16px rgba(0,0,0,.06); z-index: 20;
-}
+.compare .cap { margin-bottom: 6px; }
+.flashface { margin-top: 20px; border-top: 1px dashed var(--border-strong); padding-top: 18px; font-size: 20px; white-space: pre-wrap; overflow-wrap: anywhere; }
+.continuebar { position: fixed; left: 0; right: 0; bottom: 0; background: rgba(13, 13, 13, .96); border-top: 1px solid var(--accent); z-index: 20; }
 .continuebar .wrap { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 16px; }
 .summary-list { display: flex; flex-direction: column; gap: 8px; margin-top: 12px; }
 .sumrow { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr) auto; gap: 14px; padding: 12px 14px; align-items: center; }
-.sumrow .term { font-weight: 600; overflow-wrap: anywhere; }
+.sumrow .term { font-weight: 700; overflow-wrap: anywhere; }
 .sumrow .def { color: var(--muted); overflow-wrap: anywhere; font-size: 15px; }
-.big-emoji { font-size: 54px; line-height: 1; }
 .center { text-align: center; }
+kbd { font: 11px/1 var(--mono); background: var(--surface-2); border: 1px solid var(--border-strong); border-bottom-width: 2px; padding: 2px 5px; color: var(--text); }
 
 /* Flashcards */
 .flash-stage { perspective: 1400px; margin: 18px 0; }
@@ -184,45 +196,46 @@ textarea { resize: vertical; }
 .flashcard.flipped { transform: rotateY(180deg); }
 .flashcard .face {
   position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden;
-  display: flex; align-items: center; justify-content: center; text-align: center; padding: 32px; font-size: 24px;
+  display: flex; align-items: center; justify-content: center; text-align: center; padding: 34px; font-size: 26px; letter-spacing: -.01em;
   overflow: auto; white-space: pre-wrap; overflow-wrap: anywhere;
 }
-.flashcard .back { transform: rotateY(180deg); }
-.flashcard .corner { position: absolute; top: 12px; left: 16px; font-size: 13px; color: var(--muted); font-weight: 700; }
-.flashnav { display: flex; align-items: center; justify-content: center; gap: 16px; }
+.flashcard .back { transform: rotateY(180deg); border-color: var(--accent); }
+.flashcard .corner { position: absolute; top: 14px; left: 16px; }
+.flashnav { display: flex; align-items: center; justify-content: center; gap: 16px; font-family: var(--mono); }
 
-dialog { border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); color: var(--text); padding: 0; width: min(520px, calc(100vw - 32px)); box-shadow: 0 10px 40px rgba(0,0,0,.25); }
-dialog::backdrop { background: rgba(10, 12, 30, .45); }
-dialog .dh { padding: 18px 20px; border-bottom: 1px solid var(--border); font-weight: 800; font-size: 18px; display: flex; align-items: center; }
+dialog { border: 1px solid var(--border-strong); background: var(--surface); color: var(--text); padding: 0; width: min(540px, calc(100vw - 32px)); box-shadow: 6px 6px 0 var(--accent); }
+dialog::backdrop { background: rgba(0, 0, 0, .75); }
+dialog .dh { padding: 16px 20px; border-bottom: 1px solid var(--border); font: 600 12px var(--mono); letter-spacing: .14em; text-transform: uppercase; display: flex; align-items: center; }
 dialog .db { padding: 18px 20px; max-height: 65vh; overflow: auto; }
 dialog .df { padding: 14px 20px; border-top: 1px solid var(--border); display: flex; gap: 8px; justify-content: flex-end; flex-wrap: wrap; }
-.opt-group { margin-bottom: 18px; }
-.opt-group > .gl { font-weight: 700; margin-bottom: 8px; }
-.check { display: flex; align-items: center; gap: 8px; margin: 6px 0; cursor: pointer; }
-.toast { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); background: var(--text); color: var(--bg); padding: 10px 18px; border-radius: 10px; font-weight: 600; z-index: 50; box-shadow: var(--shadow); max-width: calc(100vw - 32px); }
-kbd { font: 12px/1 ui-monospace, monospace; background: var(--surface-2); border: 1px solid var(--border); border-bottom-width: 2px; border-radius: 5px; padding: 2px 5px; }
+.opt-group { margin-bottom: 20px; }
+.opt-group > .gl { margin-bottom: 10px; }
+.check { display: flex; align-items: center; gap: 10px; margin: 8px 0; cursor: pointer; }
+.toast { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); background: var(--surface); color: var(--text); border: 1px solid var(--accent); box-shadow: 4px 4px 0 var(--accent); padding: 10px 18px; font: 600 13px var(--mono); z-index: 50; max-width: calc(100vw - 32px); }
 
 /* Exam */
 .bank { display: flex; flex-wrap: wrap; gap: 8px; }
-.bank .w { padding: 4px 12px; border-radius: 999px; background: var(--surface-2); font-weight: 600; font-size: 15px; transition: opacity .15s; }
-.bank .w.used { text-decoration: line-through; opacity: .45; }
-.exam-item { padding: 16px 0; border-bottom: 1px solid var(--border); }
+.bank .w { padding: 5px 12px; border: 1px solid var(--border-strong); background: var(--surface-2); font-weight: 600; font-size: 15px; transition: opacity .15s, border-color .15s; }
+.bank .w.used { text-decoration: line-through; opacity: .35; }
+.exam-item { padding: 18px 0; border-bottom: 1px solid var(--border); }
 .exam-item:last-child { border-bottom: 0; padding-bottom: 0; }
-.exam-item .prompt { white-space: pre-wrap; overflow-wrap: anywhere; margin-bottom: 8px; }
-.qn { font-weight: 700; color: var(--muted); margin-right: 8px; }
-.mark { font-weight: 800; margin-right: 6px; }
+.exam-item .prompt { white-space: pre-wrap; overflow-wrap: anywhere; margin-bottom: 10px; }
+.qn { font: 600 13px var(--mono); color: var(--accent); margin-right: 10px; }
+.mark { font-weight: 800; margin-right: 6px; font-family: var(--mono); }
 .mark.ok { color: var(--good); } .mark.no { color: var(--bad); } .mark.pending { color: var(--warn); }
-.seg { display: inline-flex; border: 1px solid var(--border); border-radius: 10px; overflow: hidden; }
-.seg button { border: 0; background: var(--surface); padding: 8px 14px; cursor: pointer; font-weight: 600; }
-.seg button + button { border-left: 1px solid var(--border); }
-.seg button.on-ok { background: var(--good-soft); color: var(--good); }
-.seg button.on-no { background: var(--bad-soft); color: var(--bad); }
-input.numin { width: 72px; padding: 6px 8px; }
+.seg { display: inline-flex; border: 1px solid var(--border-strong); }
+.seg button { border: 0; background: var(--surface-2); padding: 8px 14px; cursor: pointer; font: 600 12px var(--mono); letter-spacing: .06em; text-transform: uppercase; }
+.seg button + button { border-left: 1px solid var(--border-strong); }
+.seg button:hover { background: var(--surface-3); }
+.seg button.on-ok { background: var(--good); color: var(--accent-ink); }
+.seg button.on-no { background: var(--bad); color: var(--accent-ink); }
+input.numin { width: 72px; padding: 6px 8px; font-family: var(--mono); }
 .hint { font-size: 14px; color: var(--muted); margin-top: 8px; }
-.score { font-size: 44px; font-weight: 800; line-height: 1; }
+.hint b { color: var(--info); }
+.score { font: 700 52px/1 var(--mono); letter-spacing: -.03em; color: var(--accent); }
 
 @media (max-width: 640px) {
-  h1 { font-size: 23px; }
+  h1 { font-size: 26px; }
   .options { grid-template-columns: 1fr; }
   .import-grid { grid-template-columns: 1fr; }
   .termrow { grid-template-columns: 1fr auto; }
@@ -234,21 +247,21 @@ input.numin { width: 72px; padding: 6px 8px; }
   .editrow > .acts { grid-column: 2; grid-row: 1; }
   .sumrow { grid-template-columns: 1fr auto; }
   .sumrow .def { grid-column: 1 / -1; grid-row: 2; }
-  .qcard { padding: 18px; }
-  .qprompt { font-size: 19px; }
+  .qcard { padding: 20px; }
+  .qprompt { font-size: 20px; }
   .writebox { flex-direction: column; }
   .flashcard { height: 280px; }
-  .flashcard .face { font-size: 20px; padding: 24px; }
+  .flashcard .face { font-size: 21px; padding: 26px; }
   .hide-sm { display: none; }
+  .btn { padding: 9px 12px; }
 }
 </style>
 </head>
 <body>
 <header class="top">
   <div class="wrap">
-    <a class="brand" href="#/"><span class="logo">✦</span>Learn</a>
+    <a class="navhome" href="#/">Sets</a>
     <span class="spacer"></span>
-    <button class="iconbtn" id="themeBtn" title="Toggle dark mode" aria-label="Toggle dark mode">◐</button>
   </div>
 </header>
 <main class="wrap" id="app"></main>
@@ -270,19 +283,6 @@ function save() {
 const uid = () => Math.random().toString(36).slice(2, 10) + Date.now().toString(36).slice(-4);
 const getSet = id => db.sets.find(s => s.id === id);
 
-/* ---------- theme ---------- */
-(function () {
-  let t = null; try { t = localStorage.getItem('freelearn.theme'); } catch (e) {}
-  if (t) document.documentElement.dataset.theme = t;
-  document.getElementById('themeBtn').onclick = () => {
-    const dark = document.documentElement.dataset.theme
-      ? document.documentElement.dataset.theme === 'dark'
-      : matchMedia('(prefers-color-scheme: dark)').matches;
-    const next = dark ? 'light' : 'dark';
-    document.documentElement.dataset.theme = next;
-    try { localStorage.setItem('freelearn.theme', next); } catch (e) {}
-  };
-})();
 
 /* ---------- helpers ---------- */
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -351,6 +351,272 @@ function detectSeparators(text) {
   let row = '\n';
   if (lines.length === 1 && (text.match(/;/g) || []).length > 1) row = ';';
   return { term, row };
+}
+
+/* ---------- PDF / photo extraction (runs in the browser, free) ---------- */
+const LIBS = {
+  pdf: 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js',
+  pdfWorker: 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js',
+  ocr: 'https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js',
+};
+const scriptCache = {};
+function loadScript(src) {
+  if (!scriptCache[src]) scriptCache[src] = new Promise((res, rej) => {
+    const s = document.createElement('script'); s.src = src; s.async = true; s.crossOrigin = 'anonymous';
+    s.onload = res;
+    s.onerror = () => { delete scriptCache[src]; s.remove(); rej(new Error('Couldn’t load the file reader. Check your internet connection and try again.')); };
+    document.head.appendChild(s);
+  });
+  return scriptCache[src];
+}
+async function getPdfJs() {
+  await loadScript(LIBS.pdf);
+  window.pdfjsLib.GlobalWorkerOptions.workerSrc = LIBS.pdfWorker;
+  return window.pdfjsLib;
+}
+let ocrWorkerP = null, ocrLogger = null;
+async function getOcr() {
+  await loadScript(LIBS.ocr);
+  if (!ocrWorkerP) ocrWorkerP = Tesseract.createWorker('eng', 1, { logger: m => { if (ocrLogger) ocrLogger(m); } });
+  try { return await ocrWorkerP; } catch (e) { ocrWorkerP = null; throw new Error('Text recognition failed to start. Check your internet connection and try again.'); }
+}
+const isPdfFile = f => /pdf$/i.test(f.type) || /\.pdf$/i.test(f.name);
+const isImageFile = f => /^image\//i.test(f.type) || /\.(png|jpe?g|webp|gif|bmp|heic|heif|tiff?)$/i.test(f.name);
+
+// Tesseract lines -> text lines; big horizontal gaps (table columns) become tabs
+function ocrLines(data) {
+  const out = []; let prevBottom = null, prevH = 0;
+  for (const ln of data.lines || []) {
+    const words = (ln.words || []).filter(w => w.text && w.text.trim() && w.confidence > 15);
+    if (!words.length) continue;
+    const h = Math.max(1, ln.bbox.y1 - ln.bbox.y0);
+    if (prevBottom !== null && ln.bbox.y0 - prevBottom > Math.max(h, prevH) * 0.9) out.push('');
+    let s = '';
+    words.forEach((w, i) => {
+      if (i) s += (w.bbox.x0 - words[i - 1].bbox.x1) > h * 1.6 ? '\t' : ' ';
+      s += w.text;
+    });
+    out.push(s); prevBottom = ln.bbox.y1; prevH = h;
+  }
+  return out;
+}
+// pdf.js text items -> text lines; column gaps become tabs, a font switch (bold term -> plain definition) becomes \u0001
+function pdfItemsToLines(items) {
+  const its = items.filter(it => typeof it.str === 'string' && it.str !== '')
+    .map(it => ({ s: it.str, x: it.transform[4], y: it.transform[5], w: it.width || 0, h: Math.abs(it.transform[3]) || it.height || 10, f: it.fontName }));
+  its.sort((a, b) => b.y - a.y || a.x - b.x);
+  const rows = [];
+  for (const it of its) {
+    const last = rows[rows.length - 1];
+    if (last && Math.abs(last.y - it.y) <= Math.max(2, Math.min(last.h, it.h) * 0.45)) last.items.push(it);
+    else rows.push({ y: it.y, h: it.h, items: [it] });
+  }
+  const lines = []; let prevY = null, prevH = 0;
+  for (const r of rows) {
+    r.items.sort((a, b) => a.x - b.x);
+    if (prevY !== null && prevY - r.y > Math.max(r.h, prevH) * 1.9) lines.push('');
+    let s = '', prev = null, firstFont = null, marked = false;
+    for (const it of r.items) {
+      if (prev) {
+        const gap = it.x - (prev.x + prev.w), cw = prev.w / Math.max(1, prev.s.length);
+        if (gap > Math.max(cw * 3, it.h * 1.2)) s += '\t';
+        else if (gap > Math.max(cw * 0.15, 0.5) && !/\s$/.test(s) && !/^\s/.test(it.s)) s += ' ';
+      }
+      if (!marked && it.s.trim()) {
+        const hasLetters = /\p{L}/u.test(s.replace(/^\s*\(?\d{1,3}[.):\]]?\s*/, ''));
+        if (firstFont === null || !hasLetters) firstFont = it.f;
+        else if (it.f !== firstFont) {
+          marked = true;
+          if (!s.includes('\t') && s.trim().split(/\s+/).length <= 6) s += '\u0001';
+        }
+      }
+      s += it.s; prev = it;
+    }
+    lines.push(s); prevY = r.y; prevH = r.h;
+  }
+  return lines;
+}
+function fileToCanvas(file) {
+  return new Promise((res, rej) => {
+    const url = URL.createObjectURL(file), img = new Image();
+    img.onload = () => {
+      const w = img.naturalWidth, h = img.naturalHeight;
+      const scale = Math.min(3000 / Math.max(w, h), Math.max(1, 1600 / w));
+      const c = document.createElement('canvas');
+      c.width = Math.round(w * scale); c.height = Math.round(h * scale);
+      const ctx = c.getContext('2d'); ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, c.width, c.height);
+      ctx.drawImage(img, 0, 0, c.width, c.height);
+      URL.revokeObjectURL(url); res(c);
+    };
+    img.onerror = () => { URL.revokeObjectURL(url); rej(new Error(`Couldn’t open “${file.name}”. Try a JPG or PNG (on iPhone, a screenshot of the photo works).`)); };
+    img.src = url;
+  });
+}
+async function ocrCanvas(canvas, label, onStatus) {
+  ocrLogger = m => {
+    if (m.status === 'recognizing text') onStatus(`Reading text in ${label}… ${Math.round(m.progress * 100)}%`, m.progress);
+    else onStatus('Loading text recognition (first time takes a few seconds)…', null);
+  };
+  const worker = await getOcr();
+  const { data } = await worker.recognize(canvas);
+  ocrLogger = null;
+  return ocrLines(data);
+}
+async function extractLines(files, onStatus) {
+  const lines = [];
+  for (let fi = 0; fi < files.length; fi++) {
+    const file = files[fi];
+    const label = files.length > 1 ? `${file.name} (${fi + 1}/${files.length})` : file.name;
+    if (isPdfFile(file)) {
+      onStatus(`Opening ${label}…`, null);
+      const pdfjs = await getPdfJs();
+      let pdf;
+      try { pdf = await pdfjs.getDocument({ data: new Uint8Array(await file.arrayBuffer()) }).promise; }
+      catch (e) { throw new Error(e && e.name === 'PasswordException' ? `“${file.name}” is password-protected.` : `Couldn’t read “${file.name}” as a PDF.`); }
+      for (let p = 1; p <= pdf.numPages; p++) {
+        const page = await pdf.getPage(p);
+        const tc = await page.getTextContent();
+        const textLen = tc.items.map(i => i.str || '').join('').replace(/\s/g, '').length;
+        if (textLen >= 20) {
+          onStatus(`Reading page ${p} of ${pdf.numPages}…`, p / pdf.numPages);
+          lines.push(...pdfItemsToLines(tc.items));
+        } else {
+          onStatus(`Page ${p} is a scan — rendering it for text recognition…`, null);
+          const vp = page.getViewport({ scale: 2.2 });
+          const c = document.createElement('canvas'); c.width = vp.width; c.height = vp.height;
+          const ctx = c.getContext('2d'); ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, c.width, c.height);
+          await page.render({ canvasContext: ctx, viewport: vp }).promise;
+          lines.push(...await ocrCanvas(c, `page ${p} of ${pdf.numPages}`, onStatus));
+        }
+        lines.push('\f');
+      }
+    } else if (isImageFile(file)) {
+      onStatus(`Preparing ${label}…`, null);
+      const c = await fileToCanvas(file);
+      lines.push(...await ocrCanvas(c, label, onStatus), '\f');
+    } else {
+      lines.push(...(await file.text()).replace(/\r\n?/g, '\n').split('\n'), '\f');
+    }
+  }
+  return lines;
+}
+
+// Turn loose lines of text into term/definition pairs.
+const NUM_RE = /^\s*(?:\(?\d{1,3}[.):\]]|\d{1,3}\s(?=\p{L}))\s*/u;
+const POS_WORDS = 'n|v|vb|vt|vi|adj|adv|prep|conj|pron|interj|noun|verb|adjective|adverb|preposition|conjunction|pronoun';
+const POS_PAREN = new RegExp(`^(.{1,50}?)\\s*[(\\[]\\s*(${POS_WORDS})\\.?\\s*[)\\]]\\s*[:\\-–—.,]?\\s*(.+)$`, 'iu');
+const POS_DOT = new RegExp(`^(\\S.{0,48}?)\\s+(${POS_WORDS})\\.\\s*[:\\-–—]?\\s*(.+)$`, 'iu');
+const POS_TAIL = new RegExp(`^(.+?)\\s*[(\\[]?\\s*\\b(${POS_WORDS})\\b\\.?\\s*[)\\]]?$`, 'iu');
+const squish = s => s.replace(/\u0001/g, ' ').replace(/\s+/g, ' ').trim();
+function isNoiseLine(l) {
+  return /^(name|date|period|class|teacher|hour|block|score)\b[^\t]*[:_]/i.test(l) ||
+    /^[_\-–—=.\s]+$/.test(l) || /^(page\s*)?\d+(\s*(of|\/)\s*\d+)?$/i.test(l) || squish(l).length < 2;
+}
+function splitLine(s) {
+  if (s.includes('\t')) {
+    let cells = s.split('\t').map(squish).filter(Boolean);
+    if (cells.length && /^\(?\d{1,3}[.):]?$/.test(cells[0])) cells.shift();
+    if (cells.length) cells[0] = cells[0].replace(NUM_RE, '');
+    const short = c => c.split(' ').length <= 4;
+    if (cells.length >= 4 && cells.length % 2 === 0 && short(cells[0]) && short(cells[2])) {
+      const out = []; for (let i = 0; i < cells.length; i += 2) out.push([cells[i], cells[i + 1].replace(NUM_RE, '')]);
+      return out;
+    }
+    if (cells.length >= 2) return [[cells[0], cells.slice(1).join(' ')]];
+    s = cells[0] || '';
+  }
+  const t = squish(s);
+  let m;
+  if ((m = t.match(/^(.{1,60}?)\s+[-–—−]+\s+(.+)$/))) return [[m[1], m[2]]];
+  if ((m = t.match(/^([^–—]{1,40}?)\s*[–—]\s*(.+)$/))) return [[m[1], m[2]]];
+  if ((m = t.match(/^([^:]{1,50}?)\s*:\s*(.+)$/)) && m[1].split(' ').length <= 6) return [[m[1], m[2]]];
+  if ((m = t.match(/^([^=]{1,50}?)\s*=\s*(.+)$/))) return [[m[1], m[2]]];
+  if ((m = t.match(POS_PAREN))) return [[m[1], `(${m[2].toLowerCase()}.) ${m[3]}`]];
+  if ((m = t.match(POS_DOT))) return [[m[1], `(${m[2].toLowerCase()}.) ${m[3]}`]];
+  const k = s.indexOf('\u0001');
+  if (k > 0) { const a = squish(s.slice(0, k)), b = squish(s.slice(k + 1)); if (a && b) return [[a, b]]; }
+  return null;
+}
+function wordBankTerms(rawLines) {
+  // A plain word bank (just words, no definitions): one or more words per line, split by tabs/commas.
+  const cells = rawLines.filter(l => l !== '\f').map(l => l.trim()).filter(l => l && !isNoiseLine(l))
+    .flatMap(l => l.split(/[\t\u0001]/))
+    .map(c => squish(c.replace(/^[•●▪◦▸►*·]\s*/, '').replace(NUM_RE, '').replace(/^(word ?bank|vocab(ulary)?( (list|words?))?|words?)\s*:\s*/i, '')))
+    .flatMap(c => (c.includes(',') && c.split(',').every(p => p.trim().split(' ').length <= 2)) ? c.split(',').map(squish) : [c])
+    .filter(Boolean).filter(c => !/^(word ?bank|words?|terms?|vocab(ulary)?( (list|words?))?)$/i.test(c));
+  if (cells.length < 3) return null;
+  const bankish = cells.filter(c => c.split(' ').length <= 2 && !splitLine(c));
+  const single = cells.filter(c => !c.includes(' '));
+  if (bankish.length / cells.length >= 0.9 && single.length / cells.length >= 0.6) {
+    const seen = new Set();
+    return cells.filter(c => { const k = c.toLowerCase(); if (seen.has(k)) return false; seen.add(k); return true; }).map(term => ({ term, def: '' }));
+  }
+  return null;
+}
+function structureText(rawLines) {
+  const bank = wordBankTerms(rawLines);
+  if (bank) return { pairs: bank, title: '' };
+  const info = rawLines.map(raw => {
+    if (raw === '\f') return { kind: 'page' };
+    const l = raw.replace(/[  ]+/g, ' ').replace(/ *\t */g, '\t').trim();
+    if (!l) return { kind: 'break' };
+    if (isNoiseLine(l)) return { kind: 'noise' };
+    let body = l.replace(/^[•●▪◦▸►*·]\s*/, '');
+    const nm = body.match(NUM_RE);
+    const numbered = !!nm && squish(body.slice(nm[0].length)).length > 0;
+    if (numbered) body = body.slice(nm[0].length);
+    const pairs = splitLine(body);
+    return { kind: pairs ? 'pair' : numbered ? 'num' : 'plain', body: squish(body), pairs, numbered };
+  });
+  const content = info.filter(x => ['pair', 'num', 'plain'].includes(x.kind));
+  const structuredCount = content.filter(x => x.kind !== 'plain').length;
+  const plainMode = structuredCount < Math.max(2, content.length * 0.25);
+  const hasBreaks = info.some(x => x.kind === 'break');
+  const entries = []; let cur = null, sawBreak = false, title = '';
+  for (const x of info) {
+    if (x.kind === 'noise' || x.kind === 'page') continue;
+    if (x.kind === 'break') { sawBreak = true; continue; }
+    if (x.kind === 'pair') x.pairs.forEach(([t, d]) => entries.push(cur = { term: t, def: d, numbered: x.numbered }));
+    else if (x.kind === 'num') entries.push(cur = { term: x.body, def: '', numbered: true });
+    else if (plainMode) {
+      // "Term" on one line, definition on the next line(s)
+      const looksLikeTerm = x.body.split(' ').length <= 3 && !/[.;,]$/.test(x.body);
+      const startNew = !cur || (cur.def && (hasBreaks ? sawBreak : looksLikeTerm));
+      if (startNew) entries.push(cur = { term: x.body, def: '' });
+      else cur.def = cur.def ? cur.def + ' ' + x.body : x.body;
+    } else if (!cur) { if (!title && x.body.length <= 60) title = x.body; }
+    else cur.def = cur.def ? cur.def + ' ' + x.body : x.body;
+    sawBreak = false;
+  }
+  // In a numbered list, unnumbered lines above item 1 are headings, not terms.
+  const numberedCount = entries.filter(e => e.numbered).length;
+  if (numberedCount >= 3 && numberedCount / entries.length >= 0.6) {
+    const lead = entries.splice(0, entries.findIndex(e => e.numbered));
+    if (!title && lead.length) title = squish(lead[0].term + (lead[0].def ? ' - ' + lead[0].def : ''));
+  }
+  const out = [];
+  // If most entries are "word definition" with no separator at all, split each at the first word.
+  const noSep = entries.filter(e => !squish(e.def) && squish(e.term).includes(' ')).length;
+  const minWords = !plainMode && noSep / Math.max(1, entries.length) > 0.5 ? 2 : 3;
+  for (const e of entries) {
+    let term = squish(e.term).replace(/[\s:;,\-–—=]+$/, ''), def = squish(e.def).replace(/^[\s:;,\-–—=.]+/, '');
+    const pm = term.match(POS_TAIL);
+    if (pm && pm[1].length) { term = pm[1].replace(/[\s:;,\-–—]+$/, ''); def = `(${pm[2].toLowerCase()}.) ${def}`.trim(); }
+    if (!def && !plainMode && term.split(' ').length >= minWords) { const [w, ...rest] = term.split(' '); term = w; def = rest.join(' '); }
+    if (/^(words?|terms?|vocab(ulary)?( words?)?)$/i.test(term) && (!def || /^(definitions?|meanings?)$/i.test(def))) continue;
+    if (term) out.push({ term, def });
+  }
+  return { pairs: out, title };
+}
+
+/* ---------- dictionary lookup for blank definitions ---------- */
+const POS_ABBR = { noun: 'n.', verb: 'v.', adjective: 'adj.', adverb: 'adv.', preposition: 'prep.', conjunction: 'conj.', pronoun: 'pron.', interjection: 'interj.' };
+async function lookupDefinition(word) {
+  const r = await fetch('https://api.dictionaryapi.dev/api/v2/entries/en/' + encodeURIComponent(word.trim().toLowerCase()));
+  if (!r.ok) return null;
+  const j = await r.json();
+  const m = (j[0] && j[0].meanings || []).find(m => m.definitions && m.definitions.length);
+  return m ? `(${POS_ABBR[m.partOfSpeech] || m.partOfSpeech}) ${m.definitions[0].definition}` : null;
 }
 
 /* ---------- answer checking ---------- */
@@ -439,6 +705,8 @@ function mount(html, v = {}) {
 }
 function route() {
   const parts = (location.hash.replace(/^#\/?/, '') || '').split('/').filter(Boolean);
+  const cur = parts[0] === 'set' && getSet(parts[1]);
+  document.title = cur ? cur.title : parts[0] === 'new' ? 'New set' : 'Study sets';
   if (!parts.length) return viewLibrary();
   if (parts[0] === 'new') return viewEditor(null);
   if (parts[0] === 'set') {
@@ -456,6 +724,7 @@ window.addEventListener('hashchange', route);
 document.addEventListener('keydown', e => { if (view && view.onKey) view.onKey(e); });
 
 /* ---------- library ---------- */
+let pendingUpload = null;
 function viewLibrary() {
   const sets = [...db.sets].sort((a, b) => (b.updated || 0) - (a.updated || 0));
   const cardsHTML = sets.map(s => {
@@ -471,17 +740,19 @@ function viewLibrary() {
   }).join('');
   mount(`
     <div class="row" style="margin-top:24px">
-      <h1 style="margin:0">Your study sets</h1><span class="spacer"></span>
+      <h1 style="margin:0">Study sets</h1><span class="spacer"></span>
+      <label class="btn">↑ Upload PDF / photo<input type="file" class="quickUpload" multiple accept=".pdf,application/pdf,image/*,.txt,.csv,.tsv" hidden></label>
       <a class="btn primary" href="#/new">+ Create set</a>
     </div>
-    <p class="muted">Paste or upload a vocabulary list, then study it with Learn — adaptive rounds that move you from multiple choice to typing the answer until every term is mastered.</p>
+    <p class="muted">Upload a PDF or photo of your vocab list (or paste it) and it becomes a set you can study with Learn, flashcards, and practice exams.</p>
     ${sets.length ? `<div class="sets" style="margin-top:18px">${cardsHTML}</div>` : `
       <div class="panel empty" style="margin-top:18px">
-        <div class="big-emoji">📚</div>
+        <div class="big-mark">[ ]</div>
         <h2 style="margin:14px 0 6px">No sets yet</h2>
-        <p class="muted" style="margin:0 0 18px">Create a set by pasting terms from Quizlet, a doc, or a spreadsheet.</p>
+        <p class="muted" style="margin:0 0 18px">Upload a PDF or photo of your vocab list, or paste terms from Quizlet, a doc, or a spreadsheet.</p>
         <div class="row" style="justify-content:center">
-          <a class="btn primary" href="#/new">+ Create a set</a>
+          <label class="btn primary">↑ Upload PDF / photo<input type="file" class="quickUpload" multiple accept=".pdf,application/pdf,image/*,.txt,.csv,.tsv" hidden></label>
+          <a class="btn" href="#/new">+ Create a set</a>
           <button class="btn" id="sampleBtn">Try a sample set</button>
         </div>
       </div>`}
@@ -492,6 +763,10 @@ function viewLibrary() {
       <label class="btn">Restore from backup<input type="file" id="restoreFile" accept=".json,application/json" hidden></label>
     </div>
   `);
+  document.querySelectorAll('.quickUpload').forEach(inp => inp.onchange = e => {
+    if (!e.target.files.length) return;
+    pendingUpload = [...e.target.files]; location.hash = '#/new';
+  });
   const sb = document.getElementById('sampleBtn');
   if (sb) sb.onclick = () => {
     const s = { id: uid(), title: 'Sample: SAT vocabulary', created: Date.now(), updated: Date.now(), cards: SAMPLE.map(([term, def]) => ({ id: uid(), term, def, starred: false })) };
@@ -548,15 +823,21 @@ function viewEditor(set) {
       <label class="field"><span>Title</span><input type="text" class="title-input" id="title" placeholder="e.g. AP Lit Vocab Quiz #3" value="${esc(draft.title)}"></label>
     </div>
     <div class="row" style="margin:8px 0 14px">
-      <button class="btn" id="toggleImport">⇪ Import terms</button>
-      <span class="muted small">Paste from Quizlet, Word, Google Docs, Excel or a CSV/TXT file.</span>
+      <button class="btn" id="toggleImport">+ Import terms</button>
+      <span class="muted small">Upload a PDF or photo of your list, or paste from Quizlet, Docs, or a spreadsheet.</span>
     </div>
     <div class="panel pad" id="importPanel" ${isNew ? '' : 'hidden'} style="margin-bottom:18px">
+      <label class="dropzone" id="dropzone">
+        <span class="dz-ic">↑</span>
+        <span><b>Upload a PDF, photo, or text file</b><span class="muted small">Drop files here or tap to choose. You can pick several photos at once. Terms and definitions are pulled out automatically for you to review.</span></span>
+        <input type="file" id="impFile" multiple accept=".pdf,application/pdf,image/*,.txt,.csv,.tsv,text/plain,text/csv" hidden>
+      </label>
+      <div class="status" id="impStatus" hidden></div>
       <div class="import-grid">
         <div>
           <div class="row" style="justify-content:space-between;margin-bottom:6px">
-            <b>Import your data</b>
-            <label class="linkbtn small" style="cursor:pointer">Upload file<input type="file" id="impFile" accept=".txt,.csv,.tsv,text/plain,text/csv" hidden></label>
+            <span class="label">Text to import</span>
+            <button type="button" class="linkbtn" id="rawToggle" hidden>Show raw text</button>
           </div>
           <textarea id="impText" rows="12" placeholder="Word 1&#9;Definition 1&#10;Word 2&#9;Definition 2&#10;Word 3&#9;Definition 3"></textarea>
           <div class="opt-group" style="margin-top:14px">
@@ -579,7 +860,7 @@ function viewEditor(set) {
           </div>
         </div>
         <div>
-          <div class="row" style="justify-content:space-between;margin-bottom:6px"><b>Preview</b><span class="muted small" id="impCount">0 cards</span></div>
+          <div class="row" style="justify-content:space-between;margin-bottom:6px"><span class="label">Preview</span><span class="muted small" id="impCount">0 cards</span></div>
           <div class="preview" id="impPreview"><p class="muted small" style="padding:12px;margin:0">Nothing to preview yet.</p></div>
           <p class="small muted" id="impWarn" style="margin:8px 0 0"></p>
           <div class="row" style="margin-top:12px">
@@ -591,11 +872,19 @@ function viewEditor(set) {
     </div>
     <div class="panel" id="rows"></div>
     <div class="row" style="margin-top:14px">
-      <button class="btn" id="addRow">+ Add card</button><span class="spacer"></span>
+      <button class="btn" id="addRow">+ Add card</button>
+      <button class="btn" id="fillDefs" hidden>Fill blank definitions</button><span class="spacer"></span>
       <button class="btn primary" id="saveBtn2">${isNew ? 'Create' : 'Save'}</button>
     </div>
-  `, { cleanup() { window.onbeforeunload = null; } });
+  `, { cleanup() { window.onbeforeunload = null; window.removeEventListener('dragover', onDragOver); window.removeEventListener('drop', onDrop); } });
   window.onbeforeunload = () => dirty ? true : undefined;
+  function onDragOver(e) { if (e.dataTransfer && [...e.dataTransfer.types].includes('Files')) { e.preventDefault(); document.getElementById('dropzone').classList.add('over'); } }
+  function onDrop(e) {
+    if (!e.dataTransfer || !e.dataTransfer.files.length) return;
+    e.preventDefault(); document.getElementById('dropzone').classList.remove('over');
+    document.getElementById('importPanel').hidden = false; handleFiles(e.dataTransfer.files);
+  }
+  window.addEventListener('dragover', onDragOver); window.addEventListener('drop', onDrop);
 
   const $rows = document.getElementById('rows');
   const autoGrow = ta => { ta.style.height = 'auto'; ta.style.height = (ta.scrollHeight + 2) + 'px'; };
@@ -608,12 +897,37 @@ function viewEditor(set) {
         <div class="acts"><button class="iconbtn" data-del title="Delete card" aria-label="Delete card">✕</button></div>
       </div>`).join('');
     $rows.querySelectorAll('textarea').forEach(autoGrow);
+    updateFill();
+  }
+  const blanks = () => draft.cards.filter(c => c.term.trim() && !c.def.trim());
+  function updateFill() {
+    const b = document.getElementById('fillDefs'), n = blanks().length;
+    if (b.dataset.busy) return;
+    b.hidden = !n; b.textContent = `Fill ${plural(n, 'blank definition')} from dictionary`;
   }
   $rows.addEventListener('input', e => {
     const ta = e.target.closest('textarea'); if (!ta) return;
     const i = +ta.closest('.editrow').dataset.i;
-    draft.cards[i][ta.dataset.f] = ta.value; dirty = true; autoGrow(ta);
+    draft.cards[i][ta.dataset.f] = ta.value; dirty = true; autoGrow(ta); updateFill();
   });
+  document.getElementById('fillDefs').onclick = async () => {
+    const b = document.getElementById('fillDefs'), todo = blanks();
+    if (!todo.length) return;
+    b.dataset.busy = '1'; b.disabled = true;
+    let done = 0; const missed = [];
+    const queue = todo.slice();
+    const worker = async () => {
+      while (queue.length) {
+        const c = queue.shift();
+        try { const d = await lookupDefinition(c.term); if (d && !c.def.trim()) c.def = d; else if (!d) missed.push(c.term); }
+        catch (e) { missed.push(c.term); }
+        b.textContent = `Looking up… ${++done}/${todo.length}`;
+      }
+    };
+    await Promise.all([worker(), worker(), worker(), worker()]);
+    delete b.dataset.busy; b.disabled = false; dirty = true; renderRows();
+    toast(missed.length ? `Filled ${todo.length - missed.length}. Not found: ${missed.slice(0, 4).join(', ')}${missed.length > 4 ? '…' : ''}` : `Filled ${plural(todo.length, 'definition')}`);
+  };
   $rows.addEventListener('click', e => {
     if (!e.target.closest('[data-del]')) return;
     const i = +e.target.closest('.editrow').dataset.i;
@@ -646,7 +960,7 @@ function viewEditor(set) {
     if (!parsed.length) prev.innerHTML = '<p class="muted small" style="padding:12px;margin:0">Nothing to preview yet.</p>';
     else prev.innerHTML = `<table>${parsed.slice(0, 300).map((p, i) => `<tr class="${p.term && p.def ? '' : 'warn'}"><td class="n">${i + 1}</td><td><b>${esc(p.term) || '<i class="muted">(empty)</i>'}</b></td><td>${esc(p.def) || '<i class="muted">(no definition)</i>'}</td></tr>`).join('')}</table>${parsed.length > 300 ? `<p class="muted small" style="padding:8px 10px;margin:0">…and ${parsed.length - 300} more</p>` : ''}`;
     const missing = parsed.filter(p => !(p.term && p.def)).length;
-    document.getElementById('impWarn').textContent = missing ? `${plural(missing, 'row')} are missing a term or definition — check the separator setting.` : '';
+    document.getElementById('impWarn').textContent = missing ? `${plural(missing, 'row')} ${missing === 1 ? 'is' : 'are'} missing a definition (highlighted). Fix them in the text box, or add them and use “Fill blank definitions”.` : '';
     document.getElementById('impAdd').disabled = !parsed.length;
     document.getElementById('impReplace').disabled = !parsed.length;
     document.getElementById('impAdd').textContent = parsed.length ? `Add ${plural(parsed.length, 'card')}` : 'Add cards';
@@ -665,16 +979,63 @@ function viewEditor(set) {
   });
   document.getElementById('tsCustom').addEventListener('input', e => { imp.customTerm = e.target.value; imp.term = 'custom'; imp.touched = true; setRadio('ts', 'custom'); refresh(); });
   document.getElementById('rsCustom').addEventListener('input', e => { imp.customRow = e.target.value; imp.row = 'custom'; imp.touched = true; setRadio('rs', 'custom'); refresh(); });
-  document.getElementById('impFile').onchange = async e => {
-    const f = e.target.files[0]; if (!f) return;
-    $txt.value = await f.text();
-    if (/\.tsv$/i.test(f.name)) { imp.term = '\t'; imp.row = '\n'; setRadio('ts', '\t'); setRadio('rs', '\n'); }
-    else if (/\.csv$/i.test(f.name)) { imp.term = ','; imp.row = '\n'; setRadio('ts', ','); setRadio('rs', '\n'); }
-    else autoDetect();
-    imp.touched = false;
-    if (!draft.title.trim()) { draft.title = f.name.replace(/\.[^.]+$/, ''); document.getElementById('title').value = draft.title; }
-    refresh(); e.target.value = '';
-  };
+  const $status = document.getElementById('impStatus');
+  const $raw = document.getElementById('rawToggle');
+  let extracted = null, showingRaw = false, busy = false;
+  function setStatus(msg, progress, kind) {
+    $status.hidden = !msg; $status.className = 'status' + (kind ? ' ' + kind : '');
+    $status.innerHTML = esc(msg) + (progress === undefined || kind ? '' : `<div class="bar"><div style="width:${progress === null ? 15 : Math.round(progress * 100)}%"></div></div>`);
+  }
+  function suggestTitle(t) {
+    if (!draft.title.trim() && t) { draft.title = t; document.getElementById('title').value = t; }
+  }
+  function setTabRows() { imp.term = '\t'; imp.row = '\n'; setRadio('ts', '\t'); setRadio('rs', '\n'); imp.touched = true; }
+  function showExtracted(raw) {
+    showingRaw = raw;
+    if (raw) { $txt.value = extracted.raw; imp.touched = false; autoDetect(); }
+    else { $txt.value = extracted.pairs.map(p => `${p.term}\t${p.def}`).join('\n'); setTabRows(); }
+    $raw.textContent = raw ? 'Show detected terms' : 'Show raw text';
+    refresh();
+  }
+  $raw.onclick = () => showExtracted(!showingRaw);
+  async function handleFiles(fileList) {
+    const files = [...fileList]; if (!files.length || busy) return;
+    const rich = files.filter(f => isPdfFile(f) || isImageFile(f));
+    if (!rich.length) {
+      const texts = await Promise.all(files.map(f => f.text()));
+      $txt.value = texts.join('\n');
+      const f = files[0];
+      if (/\.tsv$/i.test(f.name)) setTabRows();
+      else if (/\.csv$/i.test(f.name)) { imp.term = ','; imp.row = '\n'; setRadio('ts', ','); setRadio('rs', '\n'); imp.touched = true; }
+      else { imp.touched = false; autoDetect(); }
+      suggestTitle(f.name.replace(/\.[^.]+$/, ''));
+      extracted = null; $raw.hidden = true; setStatus(''); refresh(); return;
+    }
+    busy = true; document.getElementById('dropzone').style.pointerEvents = 'none';
+    try {
+      setStatus('Starting…', null);
+      const lines = await extractLines(rich, setStatus);
+      const { pairs, title } = structureText(lines);
+      const raw = lines.filter(l => l !== '\f').join('\n').replace(/\u0001/g, ' ').replace(/\n{3,}/g, '\n\n').trim();
+      if (!raw) { setStatus('No text was found. If it’s a photo, make sure the page is flat, well lit, and in focus.', undefined, 'err'); return; }
+      extracted = { pairs, raw };
+      $raw.hidden = false;
+      suggestTitle(title || rich[0].name.replace(/\.[^.]+$/, '').replace(/[_-]+/g, ' '));
+      if (pairs.length) {
+        showExtracted(false);
+        const noDef = pairs.filter(p => !p.def).length;
+        setStatus(`Found ${plural(pairs.length, 'term')}${noDef ? ` (${noDef} without a definition)` : ''}. Check the preview. You can fix mistakes in the text box (one term per line, a Tab before the definition), then add them.`, undefined, 'ok');
+      } else {
+        showExtracted(true);
+        setStatus('Couldn’t tell terms from definitions automatically. Here’s the text that was read. Pick the separator below or edit the text, then add the cards.', undefined, 'err');
+      }
+    } catch (err) {
+      setStatus(err.message || 'Something went wrong reading that file.', undefined, 'err');
+    } finally {
+      busy = false; document.getElementById('dropzone').style.pointerEvents = '';
+    }
+  }
+  document.getElementById('impFile').onchange = e => { handleFiles(e.target.files); e.target.value = ''; };
   function applyImport(replace) {
     const newCards = parsed.map(p => ({ id: uid(), term: p.term, def: p.def, starred: false }));
     if (replace) {
@@ -712,7 +1073,8 @@ function viewEditor(set) {
     if (dirty && !confirm('Discard your changes?')) return;
     dirty = false; location.hash = set ? `#/set/${set.id}` : '#/';
   };
-  if (isNew) $txt.focus();
+  if (pendingUpload) { const f = pendingUpload; pendingUpload = null; handleFiles(f); }
+  else if (isNew) $txt.focus();
 }
 
 /* ---------- set page ---------- */
@@ -725,9 +1087,9 @@ function viewSet(set) {
     <h1>${esc(set.title)}</h1>
     <div class="muted">${plural(set.cards.length, 'term')}</div>
     <div class="modes">
-      <a class="panel mode" href="#/set/${set.id}/learn"><span class="ic">🎯</span>Learn</a>
-      <a class="panel mode" href="#/set/${set.id}/cards"><span class="ic">🗂</span>Flashcards</a>
-      <a class="panel mode" href="#/set/${set.id}/exam"><span class="ic">📝</span>Practice exam</a>
+      <a class="panel mode" href="#/set/${set.id}/learn"><span class="ic">01</span>Learn</a>
+      <a class="panel mode" href="#/set/${set.id}/cards"><span class="ic">02</span>Flashcards</a>
+      <a class="panel mode" href="#/set/${set.id}/exam"><span class="ic">03</span>Practice exam</a>
     </div>
     <div class="panel pad">
       <div class="row" style="justify-content:space-between;margin-bottom:10px"><b>Your progress</b><span class="muted small">${t.mastered}/${cards.length} mastered</span></div>
@@ -735,7 +1097,7 @@ function viewSet(set) {
     </div>
     <div class="row" style="margin:22px 0 12px">
       <h2 style="margin:0">Terms in this set</h2><span class="spacer"></span>
-      <a class="btn" href="#/set/${set.id}/edit">✎ Edit</a>
+      <a class="btn" href="#/set/${set.id}/edit">Edit</a>
       <button class="btn" id="exportBtn">Export</button>
       <button class="btn danger" id="delBtn">Delete</button>
     </div>
@@ -747,7 +1109,7 @@ function viewSet(set) {
           <div class="def">${esc(c.def)}</div>
           <div class="acts">
             <span class="chip ${s} hide-sm">${STATUS_LABEL[s]}</span>
-            <button class="iconbtn" data-speak title="Read aloud" aria-label="Read term aloud">🔊</button>
+            <button class="iconbtn" data-speak title="Read aloud" aria-label="Read term aloud">▶</button>
             <button class="iconbtn ${c.starred ? 'on' : ''}" data-star title="Star" aria-label="Star term">${c.starred ? '★' : '☆'}</button>
           </div>
         </div>`;
@@ -794,9 +1156,9 @@ function viewLearn(set) {
   mount(`
     <div class="learn-top">
       <a class="btn ghost" href="#/set/${set.id}" title="Back to set" aria-label="Back to set">←</a>
-      <span class="ttl">🎯 Learn · ${esc(set.title)}</span>
+      <span class="ttl"><b>Learn</b> / ${esc(set.title)}</span>
       <span class="spacer"></span>
-      <button class="btn" id="optBtn">⚙ Options</button>
+      <button class="btn" id="optBtn">Options</button>
     </div>
     <div class="panel pad" style="padding:14px 18px" id="lp"></div>
     <div class="roundbar"><div id="rb" style="width:0"></div></div>
@@ -876,7 +1238,7 @@ function viewLearn(set) {
   function headHTML() {
     const typeName = { mc: 'Multiple choice', tf: 'True or false', written: 'Written', flash: 'Flashcard' }[q.type];
     return `<div class="qhead"><span class="qlabel">${q.promptLabel}</span>
-      <button class="iconbtn" id="spk" title="Read aloud" aria-label="Read aloud">🔊</button>
+      <button class="iconbtn" id="spk" title="Read aloud" aria-label="Read aloud">▶</button>
       <span class="spacer"></span><span class="chip">${typeName}</span></div>
       <div class="qprompt">${esc(q.prompt)}</div>`;
   }
@@ -1045,7 +1407,7 @@ function viewLearn(set) {
     const firstRight = cards.filter(c => session.first[c.id]).length;
     $stage.innerHTML = `
       <div class="panel pad">
-        <div class="row"><div class="big-emoji">🔥</div><div>
+        <div class="row" style="gap:18px"><div class="big-mark">✓</div><div>
           <h2 style="margin:0">Round ${session.num} complete — keep going!</h2>
           <div class="muted">${firstRight}/${cards.length} right on the first try · ${t.mastered}/${sc.length} terms mastered overall</div>
         </div></div>
@@ -1064,7 +1426,7 @@ function viewLearn(set) {
     document.getElementById('rb').style.width = '100%';
     const n = scope().length;
     $stage.innerHTML = `<div class="panel pad center" style="padding:40px 20px">
-      <div class="big-emoji">🎉</div>
+      <div class="big-mark">★</div>
       <h2 style="margin:14px 0 6px">You’ve mastered all ${plural(n, 'term')}!</h2>
       <p class="muted" style="margin:0 0 20px">Every term was answered correctly with ${S().types.written ? 'multiple choice and by typing it out' : 'your selected question types'}.</p>
       <div class="row" style="justify-content:center">
@@ -1169,7 +1531,7 @@ function viewExam(set) {
   mount(`
     <div class="learn-top">
       <a class="btn ghost" href="#/set/${set.id}" aria-label="Back to set">←</a>
-      <span class="ttl">📝 Practice exam · ${esc(set.title)}</span>
+      <span class="ttl"><b>Exam</b> / ${esc(set.title)}</span>
       <span class="spacer"></span><span class="chip" id="clock" hidden></span>
     </div>
     <div id="ex"></div>
@@ -1229,7 +1591,7 @@ function viewExam(set) {
     };
     window.onbeforeunload = () => true;
     $clock.hidden = false;
-    const tick = () => { $clock.textContent = '⏱ ' + fmtTime(Math.floor((Date.now() - exam.started) / 1000)); };
+    const tick = () => { $clock.textContent = fmtTime(Math.floor((Date.now() - exam.started) / 1000)); };
     tick(); timer = setInterval(tick, 1000);
     let qn = 0;
     $ex.innerHTML = `
@@ -1273,7 +1635,7 @@ function viewExam(set) {
   function finish() {
     clearInterval(timer); window.onbeforeunload = null;
     exam.secs = Math.floor((Date.now() - exam.started) / 1000);
-    $clock.textContent = '⏱ ' + fmtTime(exam.secs);
+    $clock.textContent = fmtTime(exam.secs);
     exam.a.forEach(it => { const r = checkWritten(it.input, it.card.term, cfg.typos); it.ok = r.ok; it.note = r.note; });
     exam.b.forEach(it => { if (!it.input.trim()) it.grade = false; });
     exam.record = { date: Date.now(), total: exam.a.length + exam.b.length, secs: exam.secs };
@@ -1302,7 +1664,7 @@ function viewExam(set) {
             <div class="muted small" style="margin-top:6px">${pending ? '' : `${Math.round(score / total * 100)}% · `}time ${fmtTime(exam.secs)}</div></div>
           <div style="flex:1;min-width:200px">${pending
             ? `<div class="feedback" style="background:var(--warn-soft);color:var(--warn);margin:0">Grade the ${plural(pending, 'Part B answer')} below to finish your score.</div>`
-            : `<div class="feedback ${score / total >= .8 ? 'good' : 'bad'}" style="margin:0">${score === total ? 'Perfect score! 🎉' : score / total >= .8 ? 'Solid — review the misses below.' : 'Keep studying — drill the missed words in Learn.'}</div>`}</div>
+            : `<div class="feedback ${score / total >= .8 ? 'good' : 'bad'}" style="margin:0">${score === total ? 'Perfect score.' : score / total >= .8 ? 'Solid — review the misses below.' : 'Keep studying — drill the missed words in Learn.'}</div>`}</div>
         </div>
       </div>
       ${exam.a.length ? `<div class="panel pad" style="margin-bottom:16px"><h2 style="margin-top:0">Part A — Definition → word</h2>
@@ -1370,11 +1732,11 @@ function viewFlashcards(set) {
   mount(`
     <div class="learn-top">
       <a class="btn ghost" href="#/set/${set.id}" aria-label="Back to set">←</a>
-      <span class="ttl">🗂 Flashcards · ${esc(set.title)}</span>
+      <span class="ttl"><b>Flashcards</b> / ${esc(set.title)}</span>
     </div>
     <div id="fc"></div>
     <div class="row" style="justify-content:center;margin-top:16px">
-      <button class="btn" id="shufBtn">⤨ Shuffle</button>
+      <button class="btn" id="shufBtn">Shuffle</button>
       <button class="btn" id="sideBtn">Front: Term</button>
       <button class="btn" id="starOnlyBtn">☆ Starred only: off</button>
     </div>
@@ -1397,7 +1759,7 @@ function viewFlashcards(set) {
         <span class="muted"><b style="color:var(--text)">${i + 1}</b> / ${order.length}</span>
         <button class="btn" id="next" ${i === order.length - 1 ? 'disabled' : ''} aria-label="Next">→</button>
         <button class="iconbtn ${c.starred ? 'on' : ''}" id="star" aria-label="Star">${c.starred ? '★' : '☆'}</button>
-        <button class="iconbtn" id="spk" aria-label="Read aloud">🔊</button>
+        <button class="iconbtn" id="spk" aria-label="Read aloud">▶</button>
       </div>`;
     document.getElementById('card').onclick = flip;
     document.getElementById('prev').onclick = () => go(-1);
