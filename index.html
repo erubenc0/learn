@@ -276,6 +276,65 @@ function loadDB() {
   return { sets: [] };
 }
 let db = loadDB();
+
+/* Sets built into the site, added once to every browser. Deleting one keeps it gone. */
+const PRELOADED = [{
+  id: 'ap-lit-quiz-3',
+  title: 'AP Lit Vocab Quiz #3',
+  cards: [
+    ['flashback', 'A return to an earlier time in a story or play in order to clarify present actions or circumstances.'],
+    ['foot', 'A unit of stressed and unstressed syllables used to determine the meter of a poetic line.'],
+    ['foreshadowing', 'Providing hints of things to come in a story or play.'],
+    ['frame', 'A structure that provides premise or setting for a narrative. A group of pilgrims exchanging stories while on the road is the frame for Chaucer’s Canterbury Tales.'],
+    ['free verse', 'A kind of poetry without rhymed lines, rhythm, or fixed metrical feet.'],
+    ['genre', 'A term used to describe literary forms, such as novel, play, and essay.'],
+    ['Gothic novel', 'A novel in which supernatural horrors and an atmosphere of unknown terrors pervades the action.'],
+    ['harangue', 'A forceful sermon, lecture, or tirade.'],
+    ['hubris', 'The excessive pride that often leads tragic heroes to their death.'],
+    ['humanism', 'A belief that emphasizes faith and optimism in human potential and creativity.'],
+    ['hyperbole', 'Overstatement; gross exaggeration for rhetorical effect.'],
+    ['idyll', 'A lyric poem or passage that describes a kind of ideal life or place.'],
+    ['image', 'A word or phrase representing that which can be seen, touched, tasted, smelled, or felt.'],
+    ['in medias res', 'A Latin term for a narrative that starts not at the beginning of events but at some other critical point.'],
+    ['indirect quotation', 'A rendering of a quotation in which actual words are not stated but only approximated or paraphrased.'],
+    ['invective', 'A direct verbal assault; a denunciation.'],
+    ['irony', 'A mode of expression in which the intended meaning is the opposite of what is stated, often implying ridicule or light sarcasm; a state of affairs or events that is the reverse of what might have been expected.'],
+    ['kenning', 'A device employed in Anglo-Saxon poetry in which the name of a thing is replaced by one of its functions or qualities, as in “ring-giver” for king and “whale-road” for ocean.'],
+    ['lampoon', 'A mocking, satirical assault on a person or situation.'],
+    ['light verse', 'A variety of poetry meant to entertain or amuse, but sometimes with a satirical thrust.'],
+    ['litotes', 'A form of understatement in which the negative of the contrary is used to achieve emphasis or intensity. Example: He is not a bad dancer.'],
+    ['loose sentence', 'A sentence that follows the customary word order of English sentences, i.e., subject-verb-object. The main idea of the sentence is presented first and is then followed by one or more subordinate clauses. See also periodic sentence.'],
+    ['lyric poetry', 'Personal, reflective poetry that reveals the speaker’s thoughts and feelings about the subject.'],
+    ['maxim', 'A saying or proverb expressing common wisdom or truth. See also adage and aphorism.'],
+    ['melodrama', 'A literary form in which events are exaggerated in order to create an extreme emotional response.'],
+    ['metaphor', 'A figure of speech that compares unlike objects.'],
+    ['metaphysical poetry', 'The work of poets, particularly those of the seventeenth century, that uses elaborate conceits, is highly intellectual, and expresses the complexities of love and life.'],
+    ['meter', 'The pattern of stressed and unstressed syllables found in poetry.'],
+    ['metonymy', 'A figure of speech that uses the name of one thing to represent something else with which it is associated. Example: “The White House says…”'],
+    ['Middle English', 'The language spoken in England roughly between 1150 and 1500 A.D.'],
+    ['mock epic', 'A parody of traditional epic form.'],
+    ['mode', 'The general form, pattern, and manner of expression of a work of literature.'],
+    ['montage', 'A quick succession of images or impressions used to express an idea.'],
+    ['mood', 'The emotional tone in a work of literature.'],
+    ['moral', 'A brief and often simplistic lesson that a reader may infer from a work of literature.'],
+    ['motif', 'A phrase, idea, or event that through repetition serves to unify or convey a theme in a work of literature.'],
+    ['muse', 'One of the ancient Greek goddesses presiding over the arts. The imaginary source of inspiration for an artist or writer.'],
+    ['myth', 'An imaginary story that has become an accepted part of the cultural or religious tradition of a group or society.'],
+  ],
+}];
+(function addPreloaded() {
+  db.preloaded = db.preloaded || [];
+  let changed = false;
+  for (const p of PRELOADED) {
+    if (db.preloaded.includes(p.id)) continue;
+    db.preloaded.push(p.id); changed = true;
+    if (db.sets.some(s => s.id === p.id)) continue;
+    db.sets.unshift({ id: p.id, title: p.title, created: Date.now(), updated: Date.now(),
+      cards: p.cards.map(([term, def], i) => ({ id: `${p.id}-${i + 1}`, term, def, starred: false })) });
+  }
+  if (changed) try { localStorage.setItem(KEY, JSON.stringify(db)); } catch (e) {}
+})();
+
 function save() {
   try { localStorage.setItem(KEY, JSON.stringify(db)); }
   catch (e) { toast('Could not save — your browser storage may be full or blocked.'); }
